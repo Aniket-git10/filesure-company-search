@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 150" fill="#e4efff" stroke="#8bb0ef" stroke-width="1">
+<defs>
+<pattern id="glass" width="7" height="9" patternUnits="userSpaceOnUse"><path d="M0 9V0H7" fill="none"/></pattern>
+<pattern id="line" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M2 0v6"/></pattern>
+<pattern id="floor" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 2h6"/></pattern>
+</defs>
+<circle cx="330" cy="112" r="104" stroke="none" fill="#dceaff"/>
+<path opacity=".55" d="M0 149V120h44V97h18v-9h15v32h19V79h31v19h60V58h23v12h20v45h78V71h51v38h49V83h35v-9h27v38h30v37Z"/>
+<path d="M136 150V72l38-13 23 9v82M254 150V28l48-20 29 17v125M351 150V57l31-14 25 12v95"/>
+<path fill="url(#line)" d="M136 150V72l38-13v91M302 8l29 17v125h-29zM351 150V57l31-14v107"/>
+<path fill="url(#glass)" d="M254 150V28l48-20v142M382 43l25 12v95h-25Z"/>
+<path d="M79 150v-44l38-11 28 8v47M192 150V90l43-20 37 13v67M312 150V99l36-13 25 10v54M405 150v-44h53v44"/>
+<path fill="url(#floor)" d="M79 150v-44l38-11v55M192 150V90l43-20v80M312 150V99l36-13v64M405 150v-44h53v44"/>
+<path fill="url(#line)" d="M235 70l37 13v67h-37ZM117 95l28 8v47h-28ZM348 86l25 10v54h-25Z"/>
+<path fill="none" d="M49 62h52m-32-5h46m78-18h29m-22-5h36m183-4h56m-69 5h37M285 15V1"/>
+</svg>

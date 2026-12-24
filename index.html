@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Company search · FileSure</title>
+<link rel="stylesheet" href="style.css">
+<header><div class="wrap bar">
+<strong><svg width="31" height="33" viewBox="0 0 31 33" aria-hidden="true"><path fill="#235cea" d="M1 2h29l-6 7H9v18l-8 5z"/><path fill="#559aff" d="M12 12h15l-6 7h-9z"/></svg>FileSure</strong>
+<button id="help"><span>?</span> Search tips</button>
+</div></header>
+<main>
+<section><div class="wrap">
+<h1>Company search</h1>
+<p>Find Indian companies by current name, former name or CIN.</p>
+<div class="controls">
+<label class="field"><svg width="23" height="23" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input id="query" type="search" aria-label="Company name or number" placeholder="Search by company name or CIN" autocomplete="off" spellcheck="false"><kbd>/</kbd></label>
+<label><svg viewBox="0 0 24 24"><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><select id="region" aria-label="State"><option value="">All states</option></select></label>
+<label><svg viewBox="0 0 24 24"><path d="M2 7h7m4 0h9M2 17h11m4 0h5"/><circle cx="11" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg><select id="condition" aria-label="Status"><option value="">All statuses</option></select></label>
+</div>
+<div id="examples">Try<button>Aarohan Agro</button><button>Everline Foods</button><button>U63241UP2023PTC100000</button></div>
+</div></section>
+<div class="wrap">
+<div class="bar tools"><h2 id="count" aria-live="polite"></h2><button id="reset" hidden>Clear all</button>
+<label class="sort"><svg viewBox="0 0 24 24"><path d="M3 6h12M3 11h8M3 16h4M18 8v12l-4-4m4 4 4-4"/></svg><select id="sort" aria-label="Sort results"><option>Relevance</option><option>Name A–Z</option><option>Newest first</option><option>Oldest first</option></select></label></div>
+<div id="results"><article>Company data unavailable. Reload the page to try again.</article></div>
+<nav aria-label="Pages" hidden><button id="back">← Previous</button><span id="page"></span><button id="next">Next →</button></nav>
+<footer>FileSure demo &nbsp; · &nbsp; 600 fictional companies</footer>
+</div></main>
+<dialog><form method="dialog"><button aria-label="Close">×</button></form><h2>Search tips</h2>
+<p>Start with a distinctive word. “Pvt Ltd” and “Private Limited” work the same way.</p>
+<p>Try an old name like Everline Foods. Look for “Formerly” under the current name.</p>
+<p>For identical names, check the Corporate Identification Number (CIN). Open a row to see paid-up capital and copy the CIN. Always verify close matches.</p>
+<p>Press / to search, then ↓ to reach the first result. Press Enter to expand it.</p></dialog>
+<script src="data.js"></script><script src="search.js"></script><script src="app.js"></script>
+</html>
