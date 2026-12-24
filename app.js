@@ -17,7 +17,7 @@ function row(r){
     ${r.rank>=5?'<small>Close match</small>':''}</div>
     <span>${r.state}</span><time>${dateFormat.format(new Date(r.date))}</time>
     <span class="badge ${colors[r.status]}">${r.status}</span>
-    <i aria-hidden="true">⌄</i></summary>
+    <i aria-hidden="true"></i></summary>
     <div class="extra"><div>Former name<b>${r.old||'None listed'}</b></div>
     <div>Paid-up capital<b>₹${r.capital.toLocaleString('en-IN')}</b></div>
     <button>Copy company number</button></div>`
