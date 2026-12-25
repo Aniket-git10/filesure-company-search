@@ -1,35 +1,152 @@
 <!doctype html>
 <html lang="en">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Company search · FileSure</title>
-<link rel="stylesheet" href="style.css">
-<header><div class="wrap bar">
-<strong><svg width="31" height="33" viewBox="0 0 31 33" aria-hidden="true"><path fill="#235cea" d="M1 2h29l-6 7H9v18l-8 5z"/><path fill="#559aff" d="M12 12h15l-6 7h-9z"/></svg>FileSure</strong>
-<button id="help"><span>?</span> Search tips</button>
-</div></header>
-<main>
-<section><div class="wrap">
-<h1>Company search</h1>
-<p>Find Indian companies by current name, former name or CIN.</p>
-<div class="controls">
-<label class="field"><svg width="23" height="23" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input id="query" type="search" aria-label="Company name or number" placeholder="Search by company name or CIN" autocomplete="off" spellcheck="false"><kbd>/</kbd></label>
-<label><svg viewBox="0 0 24 24"><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><select id="region" aria-label="State"><option value="">All states</option></select></label>
-<label><svg viewBox="0 0 24 24"><path d="M2 7h7m4 0h9M2 17h11m4 0h5"/><circle cx="11" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg><select id="condition" aria-label="Status"><option value="">All statuses</option></select></label>
-</div>
-<div id="examples">Try<button>Aarohan Agro</button><button>Everline Foods</button><button>U63241UP2023PTC100000</button></div>
-</div></section>
-<div class="wrap">
-<div class="bar tools"><h2 id="count" aria-live="polite"></h2><button id="reset" hidden>Clear all</button>
-<label class="sort"><svg viewBox="0 0 24 24"><path d="M3 6h12M3 11h8M3 16h4M18 8v12l-4-4m4 4 4-4"/></svg><select id="sort" aria-label="Sort results"><option>Relevance</option><option>Name A–Z</option><option>Newest first</option><option>Oldest first</option></select></label></div>
-<div id="results"><article>Company data unavailable. Reload the page to try again.</article></div>
-<nav aria-label="Pages" hidden><button id="back">← Previous</button><span id="page"></span><button id="next">Next →</button></nav>
-<footer>FileSure demo &nbsp; · &nbsp; 600 fictional companies</footer>
-</div></main>
-<dialog><form method="dialog"><button aria-label="Close">×</button></form><h2>Search tips</h2>
-<p>Start with a distinctive word. “Pvt Ltd” and “Private Limited” work the same way.</p>
-<p>Try an old name like Everline Foods. Look for “Formerly” under the current name.</p>
-<p>For identical names, check the Corporate Identification Number (CIN). Open a row to see paid-up capital and copy the CIN. Always verify close matches.</p>
-<p>Press / to search, then ↓ to reach the first result. Press Enter to expand it.</p></dialog>
-<script src="data.js"></script><script src="search.js"></script><script src="app.js"></script>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Search 600 fictional Indian companies by registered name, former name, or CIN with typo tolerance, state and status filters.">
+  <meta name="theme-color" content="#235bd8">
+  <title>Company search · FileSure</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23235cea' d='M2 2h28l-6 7H10v17l-8 5z'/%3E%3Cpath fill='%23559aff' d='M13 12h14l-6 7h-8z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="./" aria-label="FileSure company search home">
+        <svg width="28" height="30" viewBox="0 0 31 33" aria-hidden="true">
+          <path fill="#235cea" d="M1 2h29l-6 7H9v18l-8 5z"/>
+          <path fill="#559aff" d="M12 12h15l-6 7h-9z"/>
+        </svg>
+        <span>FileSure</span>
+      </a>
+      <button type="button" id="help" class="help-btn">
+        <span class="help-icon" aria-hidden="true">?</span>
+        <span>Search tips</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-label="Search companies">
+      <div class="wrap hero-inner">
+        <h1>Company search</h1>
+        <p class="hero-sub">Find Indian companies by registered name, former name or CIN.</p>
+
+        <form class="controls" role="search" id="searchForm" autocomplete="off">
+          <label class="field" for="query">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="10.5" cy="10.5" r="7"/>
+              <path d="M15.8 15.8 21 21"/>
+            </svg>
+            <input
+              id="query"
+              name="q"
+              type="search"
+              aria-label="Search by company name, former name, or CIN"
+              aria-describedby="examples"
+              placeholder="Search company name or CIN"
+              autocomplete="off"
+              autocorrect="off"
+              autocapitalize="off"
+              spellcheck="false"
+            >
+            <kbd aria-hidden="true" title="Press / to search">/</kbd>
+          </label>
+
+          <label class="select-wrap" for="region">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0Z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+            <select id="region" name="state" aria-label="Filter by state">
+              <option value="">All states</option>
+            </select>
+          </label>
+
+          <label class="select-wrap" for="condition">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M2 7h7m4 0h9M2 17h11m4 0h5"/>
+              <circle cx="11" cy="7" r="2.5"/>
+              <circle cx="15" cy="17" r="2.5"/>
+            </svg>
+            <select id="condition" name="status" aria-label="Filter by company status">
+              <option value="">All statuses</option>
+            </select>
+          </label>
+        </form>
+
+        <div id="examples" class="examples">
+          <span>Try:</span>
+          <button type="button" data-query="Aarohan Agro">Aarohan Agro</button>
+          <button type="button" data-query="Everline Foods">Everline Foods</button>
+          <button type="button" data-query="U62177TG1996PTC124660">U62177TG1996PTC124660</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap content">
+      <div class="bar tools" id="resultsBar">
+        <div class="count-group">
+          <h2 id="count" aria-live="polite">Loading companies…</h2>
+          <span id="rangeNote" class="range-note" hidden></span>
+        </div>
+
+        <div class="tools-right">
+          <button type="button" id="reset" class="text-btn" hidden>Clear all</button>
+          <label class="sort" for="sort">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 6h12M3 11h8M3 16h4M18 8v12l-4-4m4 4 4-4"/>
+            </svg>
+            <select id="sort" aria-label="Sort results">
+              <option value="relevance">Relevance</option>
+              <option value="name">Name A–Z</option>
+              <option value="newest">Newest first</option>
+              <option value="oldest">Oldest first</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div id="activeFilters" class="chips" aria-label="Active filters" hidden></div>
+
+      <div id="results" class="results">
+        <div class="state-card">
+          <h3>Company data unavailable</h3>
+          <p>Reload the page to try again.</p>
+          <button type="button" class="action-btn" onclick="location.reload()">Reload page</button>
+        </div>
+      </div>
+
+      <nav class="pagination" aria-label="Result pages" hidden>
+        <button type="button" id="back">← Previous</button>
+        <span id="page"></span>
+        <button type="button" id="next">Next →</button>
+      </nav>
+
+      <footer class="site-footer">
+        FileSure assignment demo &nbsp;·&nbsp; 600 fictional Indian companies (not live MCA records)
+      </footer>
+    </div>
+  </main>
+
+  <div id="live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <dialog id="tips" aria-labelledby="tipsTitle">
+    <div class="dialog-head">
+      <h2 id="tipsTitle">Search tips</h2>
+      <form method="dialog">
+        <button type="submit" class="dialog-close" aria-label="Close search tips">×</button>
+      </form>
+    </div>
+    <p>Start with a distinctive company word. Abbreviations like <strong>“Pvt Ltd”</strong> and <strong>“Private Limited”</strong> normalize to the same form.</p>
+    <p>Search former names such as <strong>Everline Foods</strong>. Matches on old names are marked with <em>“Formerly …”</em> under the registered name.</p>
+    <p>Small spelling mistakes and joined names (like <strong>AarohanAgor</strong>) are matched automatically and labelled <em>“Close match”</em> — always verify the CIN before relying on an approximate result.</p>
+    <p>Multiple companies can share the same name. Compare CIN, state, incorporation date, status and paid-up capital, or click the copy icon to copy a CIN directly.</p>
+    <p class="dialog-keys">Shortcuts: <kbd>/</kbd> focus search &nbsp;·&nbsp; <kbd>↓</kbd> / <kbd>↑</kbd> move through results &nbsp;·&nbsp; <kbd>Enter</kbd> expand row &nbsp;·&nbsp; <kbd>Esc</kbd> close details</p>
+  </dialog>
+
+  <script src="data.js"></script>
+  <script src="search.js"></script>
+  <script src="app.js"></script>
+</body>
 </html>
